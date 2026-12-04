@@ -1,0 +1,397 @@
+/* ── Google Font ──────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&display=swap');
+
+/* ── Tokens ───────────────────────────────────────────────────────── */
+:root {
+  --bg:       #0B0A0F;
+  --brass:    #C9A45C;
+  --green:    #7CFFB2;
+  --cream:    #EDE6D6;
+  --red-sos:  #FF4444;
+  --dim:      rgba(237,230,214,0.18);
+  --tile-w:   160px;
+  --tile-h:   120px;
+}
+
+/* ── Reset ────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'IM Fell English SC', serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* ── Board wrapper ───────────────────────────────────────────────── */
+.board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100dvh;
+  padding: 1.5rem 1rem 3rem;
+  gap: 1.5rem;
+  position: relative;
+}
+
+/* ── Header ──────────────────────────────────────────────────────── */
+.board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1100px;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.board-title {
+  font-size: 2rem;
+  color: var(--brass);
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 24px rgba(201,164,92,0.4);
+  flex: 1;
+}
+
+/* ── Top controls ────────────────────────────────────────────────── */
+.top-controls {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  font-family: 'IM Fell English SC', serif;
+  font-size: 1rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 6px;
+  border: 1.5px solid var(--brass);
+  background: transparent;
+  color: var(--brass);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  white-space: nowrap;
+}
+.btn:hover, .btn:focus-visible {
+  background: var(--brass);
+  color: var(--bg);
+  box-shadow: 0 0 16px rgba(201,164,92,0.5);
+  outline: none;
+}
+.btn.active {
+  background: var(--brass);
+  color: var(--bg);
+}
+.btn.green {
+  border-color: var(--green);
+  color: var(--green);
+}
+.btn.green:hover, .btn.green.active {
+  background: var(--green);
+  color: var(--bg);
+}
+
+/* ── Mode badge ──────────────────────────────────────────────────── */
+.mode-badge {
+  font-size: 0.85rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  border: 1px solid var(--brass);
+  color: var(--brass);
+  opacity: 0.75;
+}
+
+/* ── Tile arc ────────────────────────────────────────────────────── */
+.tile-arc {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 1100px;
+  padding: 0.5rem 0;
+}
+
+/* ── Individual tile ─────────────────────────────────────────────── */
+.tile {
+  width: var(--tile-w);
+  min-height: var(--tile-h);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 2px solid rgba(201,164,92,0.35);
+  border-radius: 10px;
+  background: rgba(201,164,92,0.06);
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tile-emoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.tile-label {
+  font-size: 1.1rem;
+  color: var(--cream);
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+/* Active (planchette) tile */
+.tile.scanning {
+  border-color: var(--brass);
+  background: rgba(201,164,92,0.14);
+  box-shadow: 0 0 24px rgba(201,164,92,0.45), inset 0 0 12px rgba(201,164,92,0.1);
+}
+
+/* SOS tile */
+.tile.sos-tile {
+  border-color: rgba(255,68,68,0.5);
+  background: rgba(255,68,68,0.06);
+}
+.tile.sos-tile.scanning {
+  border-color: var(--red-sos);
+  box-shadow: 0 0 24px rgba(255,68,68,0.5);
+}
+
+/* ── Planchette glow dot ─────────────────────────────────────────── */
+.planchette-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--brass);
+  box-shadow: 0 0 10px var(--brass);
+  animation: pulse-brass 1s ease-in-out infinite;
+}
+
+@keyframes pulse-brass {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.7); }
+}
+
+/* ── Hold ring ───────────────────────────────────────────────────── */
+.hold-ring-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hold-ring-svg {
+  width: 80px;
+  height: 80px;
+  transform: rotate(-90deg);
+}
+
+.hold-ring-bg {
+  fill: none;
+  stroke: rgba(237,230,214,0.12);
+  stroke-width: 6;
+}
+
+.hold-ring-arc {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke 0.1s;
+}
+
+.hold-ring-label {
+  font-size: 0.9rem;
+  color: var(--cream);
+  opacity: 0.6;
+  text-align: center;
+}
+
+/* ── Message flash overlay ───────────────────────────────────────── */
+.message-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11,10,15,0.94);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  z-index: 100;
+  padding: 2rem;
+  text-align: center;
+}
+
+.message-text {
+  font-size: 3.5rem;
+  color: var(--cream);
+  line-height: 1.25;
+  max-width: 800px;
+}
+
+.message-effort {
+  font-size: 1.1rem;
+  color: var(--brass);
+  opacity: 0.8;
+}
+
+/* ── SOS overlay ─────────────────────────────────────────────────── */
+.sos-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  z-index: 200;
+  padding: 2rem;
+  text-align: center;
+  background: rgba(11,10,15,0.97);
+}
+
+.sos-text {
+  font-size: 4rem;
+  color: var(--red-sos);
+  letter-spacing: 0.15em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sos-pulse {
+    animation: sos-flash 0.5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes sos-flash {
+  from { opacity: 1; }
+  to   { opacity: 0.3; }
+}
+
+.sos-btn {
+  font-family: 'IM Fell English SC', serif;
+  font-size: 1.5rem;
+  padding: 1rem 3rem;
+  border-radius: 10px;
+  border: 2px solid var(--green);
+  background: transparent;
+  color: var(--green);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.sos-btn:hover, .sos-btn:focus-visible {
+  background: var(--green);
+  color: var(--bg);
+  outline: none;
+}
+
+/* ── Yes / No mode overlay ───────────────────────────────────────── */
+.yesno-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11,10,15,0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  z-index: 150;
+  text-align: center;
+  padding: 2rem;
+}
+
+.yesno-title {
+  font-size: 1.5rem;
+  color: var(--brass);
+}
+
+.yesno-hint {
+  font-size: 1.2rem;
+  color: var(--cream);
+  opacity: 0.75;
+}
+
+.yesno-counter {
+  font-size: 5rem;
+  color: var(--green);
+}
+
+/* ── Camera panel ────────────────────────────────────────────────── */
+.camera-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  position: fixed;
+  bottom: 72px;
+  right: 1.5rem;
+  z-index: 10;
+}
+
+.camera-label {
+  font-size: 0.75rem;
+  color: var(--brass);
+  opacity: 0.7;
+  text-align: center;
+}
+
+.camera-video {
+  width: 120px;
+  height: 90px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(201,164,92,0.4);
+  object-fit: cover;
+  transform: scaleX(-1);
+  background: #111;
+}
+
+.camera-status {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  text-align: center;
+  max-width: 120px;
+}
+
+/* ── Effort row ──────────────────────────────────────────────────── */
+.effort-row {
+  font-size: 0.9rem;
+  color: var(--brass);
+  opacity: 0.75;
+  text-align: center;
+  min-height: 1.4em;
+}
+
+/* ── Footer ──────────────────────────────────────────────────────── */
+.board-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--cream);
+  opacity: 0.4;
+  padding: 0.4rem;
+  background: rgba(11,10,15,0.85);
+  backdrop-filter: blur(4px);
+  font-family: sans-serif;
+}
+
+/* ── Reduced motion ──────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .planchette-dot { animation: none; }
+  .sos-pulse      { animation: none; }
+  * { transition: none !important; }
+}
+
+/* ── Signal flash on tile ────────────────────────────────────────── */
+.tile.signal-flash {
+  box-shadow: 0 0 40px var(--green), inset 0 0 20px rgba(124,255,178,0.2);
+  border-color: var(--green);
+}

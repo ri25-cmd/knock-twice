@@ -1,0 +1,503 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1. Create `src/input/types.ts` exporting `SourceId`, `InputEvent`, `InputHandler`, and `Unsubscribe`": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415402018
+      },
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415411780
+      },
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415502597
+      }
+    ],
+    "1.2. Create `src/signal/` and `src/input/` directory stubs so TypeScript paths resolve": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415402127
+      },
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415416278
+      },
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415508284
+      }
+    ],
+    "1.3. Add `@mediapipe/tasks-vision` to `package.json` dependencies and run `npm install`": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415402217
+      },
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415419963
+      },
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415512675
+      }
+    ],
+    "2.1. Implement `src/signal/calibrate.ts`: `calibrate(durations: number[]): number` using p95 × 1.3 clamped to [400, 900]; return 450 for empty input": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415402301
+      },
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415517063
+      },
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796416074756
+      }
+    ],
+    "2.2. Implement `src/signal/classifier.ts`: `createClassifier(T, dashExtra)` factory returning `(d) => Classification`; also export `keyClassifier` with T=0, boundary=250": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415402377
+      },
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415521288
+      },
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796416079031
+      }
+    ],
+    "2.3. Implement `src/signal/rest.ts`: `createRestDetector(onToggle)` factory returning `(d) => boolean`; toggle on d ≥ 4000": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415402481
+      },
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415527121
+      },
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796416084365
+      }
+    ],
+    "2.4. Implement `src/signal/morse.ts`: full A–Z and 0–9 International Morse table; `encode`, `decode`; `COMMANDS` record for accept/expand/speak/delete/clear/SOS": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415402550
+      },
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415531720
+      },
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796416088441
+      }
+    ],
+    "2.5. Implement `src/signal/effort.ts`: `effort(s: string): number` summing `encode(ch).length` for each non-space character": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415402646
+      },
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415534983
+      },
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796416092364
+      }
+    ],
+    "2.6. Implement `src/signal/segmenter.ts`: `createSegmenter(options)` factory with `addSignal`, `tick(now)`, and `reset`; flush letter on letterGap silence, word on wordGap silence": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415402764
+      },
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415539376
+      },
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796416097216
+      }
+    ],
+    "3.1. `calibrate.test.ts` — Property 3: Calibration Invariant: `400 ≤ calibrate(durations) ≤ 900` for any non-empty non-negative input array": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415402898
+      },
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796416102174
+      },
+      {
+        "executionId": "0b7f9805-f5af-4f52-9401-02b3540e1107",
+        "chatSessionId": "sess_0679133d-6513-444a-a850-cad69e81e006",
+        "timestamp": 1796416817957
+      },
+      {
+        "executionId": "0b7f9805-f5af-4f52-9401-02b3540e1107",
+        "chatSessionId": "sess_0679133d-6513-444a-a850-cad69e81e006",
+        "timestamp": 1796416819734
+      },
+      {
+        "executionId": "0b7f9805-f5af-4f52-9401-02b3540e1107",
+        "chatSessionId": "sess_0679133d-6513-444a-a850-cad69e81e006",
+        "timestamp": 1796416829511
+      },
+      {
+        "executionId": "0b7f9805-f5af-4f52-9401-02b3540e1107",
+        "chatSessionId": "sess_0679133d-6513-444a-a850-cad69e81e006",
+        "timestamp": 1796417075033
+      }
+    ],
+    "3.2. `classifier.test.ts` — Property 1: Involuntary-Blink Immunity: for any calibration data and any `d < T`, `classify(d) === 'none'`": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415402986
+      },
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796416107292
+      },
+      {
+        "executionId": "0b7f9805-f5af-4f52-9401-02b3540e1107",
+        "chatSessionId": "sess_0679133d-6513-444a-a850-cad69e81e006",
+        "timestamp": 1796416818356
+      },
+      {
+        "executionId": "0b7f9805-f5af-4f52-9401-02b3540e1107",
+        "chatSessionId": "sess_0679133d-6513-444a-a850-cad69e81e006",
+        "timestamp": 1796416819999
+      },
+      {
+        "executionId": "0b7f9805-f5af-4f52-9401-02b3540e1107",
+        "chatSessionId": "sess_0679133d-6513-444a-a850-cad69e81e006",
+        "timestamp": 1796416840365
+      },
+      {
+        "executionId": "0b7f9805-f5af-4f52-9401-02b3540e1107",
+        "chatSessionId": "sess_0679133d-6513-444a-a850-cad69e81e006",
+        "timestamp": 1796417075721
+      }
+    ],
+    "3.3. `classifier.test.ts` — Property 2: Monotonicity: if `d1` is `long` then `d2 > d1` is `long`; if `d1` is not `none` then `d2 > d1` is not `none`": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415403060
+      },
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796416111961
+      },
+      {
+        "executionId": "0b7f9805-f5af-4f52-9401-02b3540e1107",
+        "chatSessionId": "sess_0679133d-6513-444a-a850-cad69e81e006",
+        "timestamp": 1796416818721
+      },
+      {
+        "executionId": "0b7f9805-f5af-4f52-9401-02b3540e1107",
+        "chatSessionId": "sess_0679133d-6513-444a-a850-cad69e81e006",
+        "timestamp": 1796416820463
+      },
+      {
+        "executionId": "0b7f9805-f5af-4f52-9401-02b3540e1107",
+        "chatSessionId": "sess_0679133d-6513-444a-a850-cad69e81e006",
+        "timestamp": 1796416850165
+      },
+      {
+        "executionId": "0b7f9805-f5af-4f52-9401-02b3540e1107",
+        "chatSessionId": "sess_0679133d-6513-444a-a850-cad69e81e006",
+        "timestamp": 1796417080321
+      }
+    ],
+    "3.4. `morse.test.ts` — Property 4: Round Trip: `decode(encode(ch)) === ch` for all A–Z and 0–9": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415403150
+      },
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796416116362
+      },
+      {
+        "executionId": "0b7f9805-f5af-4f52-9401-02b3540e1107",
+        "chatSessionId": "sess_0679133d-6513-444a-a850-cad69e81e006",
+        "timestamp": 1796416819002
+      },
+      {
+        "executionId": "0b7f9805-f5af-4f52-9401-02b3540e1107",
+        "chatSessionId": "sess_0679133d-6513-444a-a850-cad69e81e006",
+        "timestamp": 1796416820750
+      },
+      {
+        "executionId": "0b7f9805-f5af-4f52-9401-02b3540e1107",
+        "chatSessionId": "sess_0679133d-6513-444a-a850-cad69e81e006",
+        "timestamp": 1796416857209
+      },
+      {
+        "executionId": "0b7f9805-f5af-4f52-9401-02b3540e1107",
+        "chatSessionId": "sess_0679133d-6513-444a-a850-cad69e81e006",
+        "timestamp": 1796417081322
+      }
+    ],
+    "3.5. `morse.test.ts` — Property 5: No command sequence collides with any letter or digit encoding": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415403217
+      },
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796416119989
+      },
+      {
+        "executionId": "0b7f9805-f5af-4f52-9401-02b3540e1107",
+        "chatSessionId": "sess_0679133d-6513-444a-a850-cad69e81e006",
+        "timestamp": 1796416819307
+      },
+      {
+        "executionId": "0b7f9805-f5af-4f52-9401-02b3540e1107",
+        "chatSessionId": "sess_0679133d-6513-444a-a850-cad69e81e006",
+        "timestamp": 1796416821031
+      },
+      {
+        "executionId": "0b7f9805-f5af-4f52-9401-02b3540e1107",
+        "chatSessionId": "sess_0679133d-6513-444a-a850-cad69e81e006",
+        "timestamp": 1796416862060
+      },
+      {
+        "executionId": "0b7f9805-f5af-4f52-9401-02b3540e1107",
+        "chatSessionId": "sess_0679133d-6513-444a-a850-cad69e81e006",
+        "timestamp": 1796417089257
+      }
+    ],
+    "3.6. `segmenter.test.ts` — Property 6: Segmentation Conserves Symbols: total symbols in letter callbacks equals total symbols passed to `addSignal`": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415403285
+      },
+      {
+        "executionId": "0b7f9805-f5af-4f52-9401-02b3540e1107",
+        "chatSessionId": "sess_0679133d-6513-444a-a850-cad69e81e006",
+        "timestamp": 1796417094835
+      }
+    ],
+    "3.7. `effort.test.ts` — Property 7: Effort equals sum of encoded symbol lengths for any A–Z/0–9/space string": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415403368
+      },
+      {
+        "executionId": "0b7f9805-f5af-4f52-9401-02b3540e1107",
+        "chatSessionId": "sess_0679133d-6513-444a-a850-cad69e81e006",
+        "timestamp": 1796417107565
+      }
+    ],
+    "4.1. `calibrate.test.ts` — empty input returns 450; known sample returns correct clamped value": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415403455
+      }
+    ],
+    "4.2. `classifier.test.ts` — d exactly at T returns `short`; d exactly at T+dashExtra returns `long`; `keyClassifier` boundaries": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415403539
+      }
+    ],
+    "4.3. `rest.test.ts` — closure < 4000 ms returns false; closure ≥ 4000 ms calls onToggle and returns true; second 4000 ms closure toggles back": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415403620
+      }
+    ],
+    "4.4. `segmenter.test.ts` — signals within letterGap stay in same letter; silence ≥ letterGap flushes; silence ≥ wordGap fires onWord; face vs key/pointer gap values correct": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415403697
+      }
+    ],
+    "4.5. `morse.test.ts` — all 36 characters encode to non-empty non-'?' sequences; `decode` on unknown returns '?'; SOS command defined": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415403765
+      }
+    ],
+    "4.6. `effort.test.ts` — `effort('')` returns 0; `effort('S')` returns 3; space counts 0": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415403840
+      }
+    ],
+    "5.1. Implement `src/input/keyboard.ts`: attach `keydown`/`keyup` to `window`, skip `event.repeat`, emit `InputEvent`, unsubscribe on returned function call": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415403918
+      }
+    ],
+    "5.2. Implement `src/input/pointer.ts`: attach `pointerdown`/`pointerup`/`pointercancel` to a full-screen overlay element, call `setPointerCapture` on down, unsubscribe on returned function call": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415404005
+      }
+    ],
+    "5.3. Implement `src/input/face.ts`: request `getUserMedia`, initialise `FaceLandmarker` with VIDEO mode, `outputFaceBlendshapes: true`, `numFaces: 1`; run per-frame `detectForVideo`; apply blink (2-frame hysteresis), mouth, brow signal logic; export `subscribe`, `setFaceSignal`, `dispose`": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415404087
+      }
+    ],
+    "5.4. Add camera-denied error handling in `face.ts`: catch `getUserMedia` rejection and MediaPipe WASM load failure; surface human-readable message; leave keyboard and pointer sources unaffected": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415404170
+      }
+    ],
+    "6.1. `keyboard.test.ts` — `keydown` emits `down`; `keyup` emits `up`; repeat events ignored; unsubscribe removes listeners": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415404252
+      }
+    ],
+    "6.2. `pointer.test.ts` — `pointerdown` emits `down`; `pointerup` emits `up`; `pointercancel` emits `up`; `setPointerCapture` called; unsubscribe cleans up": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415404339
+      }
+    ],
+    "6.3. `face.test.ts` — stub `FaceLandmarker`: blink emits `down` after 2 frames, `up` on both below threshold; mouth and brow on single frame; `setFaceSignal` switches without reinit; camera denied renders error message": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415404423
+      }
+    ],
+    "6.4. Create `src/signal/settings.ts`: `loadSettings()` reads from `localStorage` with try/catch and returns defaults on failure; `saveSettings(s)` writes JSON with try/catch": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415404546
+      }
+    ],
+    "7.1. Implement `src/ui/FacePreview.tsx`: render mirrored video element and overlay dot (green when signal is down, grey when up); update within 100 ms of state change": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415404668
+      }
+    ],
+    "7.2. Implement `src/ui/HoldRing.tsx`: SVG ring with `stroke-dashoffset` driven by elapsed / (T + dashExtra); fire Web Audio oscillator tick at T and second tick at T+dashExtra; respect `prefers-reduced-motion` (suppress animation, keep ticks)": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415404770
+      }
+    ],
+    "7.3. Implement `src/ui/CalibrationWizard.tsx`: step 1 — 10-second blink recording; step 2 — 3 confirmed closures ≥ T with hold ring; show resulting T in ms; persist via `saveSettings`; \"Skip\" button always visible": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415404837
+      }
+    ],
+    "8.1. Update `src/App.tsx` to subscribe to the active input source; compute closure duration on each `up` event; run rest detector, classifier, segmenter; display decoded letter": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415404915
+      }
+    ],
+    "8.2. Add source selector UI (caregiver-only control) to switch between face, keyboard, and pointer; switching updates the active source bus and segmenter gap values": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415404994
+      }
+    ],
+    "8.3. Show `HoldRing` during an open closure and hide it on `up`": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415405077
+      }
+    ],
+    "8.4. Show `CalibrationWizard` on first load (or when triggered); apply resulting T to the classifier and persist via `saveSettings`": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415405163
+      }
+    ],
+    "1. Set up input types and project structure": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796415512837
+      }
+    ],
+    "2. Implement pure signal logic modules": [
+      {
+        "executionId": "83522922-b5ed-4791-afd6-9f2cf25975a4",
+        "chatSessionId": "sess_95da5ff7-01de-41b7-bb2d-85c3a95739ac",
+        "timestamp": 1796416097315
+      }
+    ]
+  }
+}
